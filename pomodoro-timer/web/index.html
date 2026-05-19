@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="header" id="drag-region">
+      <span class="badge" id="phase-badge">FOCUS</span>
+      <h1 class="title" id="phase-title">Deep work session</h1>
+      <p class="subtitle" id="phase-subtitle">25 minutes of focus</p>
+    </header>
+
+    <section class="clock-section">
+      <div class="clock-wrap">
+        <svg class="progress-ring" viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="ring-bg" cx="120" cy="120" r="108" />
+          <circle class="ring-progress" id="ring-progress" cx="120" cy="120" r="108" />
+        </svg>
+        <svg class="analog-face" viewBox="0 0 240 240" id="analog-face" aria-hidden="true"></svg>
+        <div class="icon-slot" id="icon-slot"></div>
+        <div class="digital-stack">
+          <div class="digital-time" id="digital-time">25:00</div>
+          <div class="digital-pct" id="digital-pct">100% left</div>
+        </div>
+      </div>
+      <p class="system-time" id="system-time">🕐 --:--:--</p>
+    </section>
+
+    <section class="dots-row" id="dots-row"></section>
+    <p class="stats" id="stats">0 pomodoros completed</p>
+
+    <section class="controls">
+      <button class="btn btn-primary" id="btn-start" type="button">▶ Start</button>
+      <button class="btn btn-ghost" id="btn-reset" type="button">↺ Reset</button>
+      <button class="btn btn-ghost" id="btn-skip" type="button">⏭ Skip</button>
+    </section>
+
+    <section class="presets">
+      <button class="chip active" data-phase="work" type="button">🍅 Focus</button>
+      <button class="chip" data-phase="short" type="button">☕ Short</button>
+      <button class="chip" data-phase="long" type="button">🌿 Long</button>
+    </section>
+
+    <details class="settings">
+      <summary>⚙ Settings</summary>
+      <div class="settings-body">
+        <label>Focus (min) <input type="number" id="set-work" min="1" max="120" value="25" /></label>
+        <label>Short break <input type="number" id="set-short" min="1" max="60" value="5" /></label>
+        <label>Long break <input type="number" id="set-long" min="1" max="60" value="15" /></label>
+        <label class="check"><input type="checkbox" id="set-auto" checked /> Auto-start next phase</label>
+        <label class="check"><input type="checkbox" id="set-sound" checked /> Sound on finish</label>
+        <label class="check"><input type="checkbox" id="set-pin" checked /> Always on top</label>
+      </div>
+    </details>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
